@@ -76,6 +76,13 @@ namespace EmployeeManagementSystem.Services
             return await _context.Departments.AnyAsync(d => d.Id == departmentId);
         }
 
+        // excludeId: عشان الموظف ما يتعارض مع إيميله هو وقت التعديل
+        public async Task<bool> EmailExistsAsync(string email, int? excludeId = null)
+        {
+            return await _context.Employees
+                .AnyAsync(e => e.Email == email && e.Id != excludeId);
+        }
+
         public async Task<EmployeeResponseDto> CreateAsync(CreateEmployeeDto dto)
         {
             var employee = new Employee

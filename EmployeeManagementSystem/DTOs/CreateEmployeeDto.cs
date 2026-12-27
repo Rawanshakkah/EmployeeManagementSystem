@@ -11,6 +11,7 @@ public class CreateEmployeeDto
     [Required(ErrorMessage = "Last Name is required")]
     public string LastName { get; set; } = string.Empty;
 
+    [MaxLength(256)]
     [Required(ErrorMessage = "Email is required")]
     [EmailAddress(ErrorMessage = "Invalid email address")]
     public string Email { get; set; } = string.Empty;

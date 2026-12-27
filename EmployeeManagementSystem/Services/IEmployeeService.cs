@@ -10,5 +10,6 @@ namespace EmployeeManagementSystem.Services
         Task<EmployeeResponseDto?> UpdateAsync(int id, UpdateEmployeeDto dto);
         Task<bool> DeleteAsync(int id);
         Task<bool> DepartmentExistsAsync(int departmentId);
+        Task<bool> EmailExistsAsync(string email, int? excludeId = null);
     }
 }

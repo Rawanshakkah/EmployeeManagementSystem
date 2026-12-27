@@ -37,11 +37,17 @@ namespace EmployeeManagementSystem.Controllers
         [HttpPost]
         [ProducesResponseType(typeof(EmployeeResponseDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> AddEmployee(CreateEmployeeDto dto)
         {
             if (dto.DepartmentId.HasValue && !await _service.DepartmentExistsAsync(dto.DepartmentId.Value))
             {
                 return BadRequest("Department not found");
+            }
+
+            if (await _service.EmailExistsAsync(dto.Email))
+            {
+                return Conflict("Email already exists");
             }
 
             var employee = await _service.CreateAsync(dto);
@@ -52,12 +58,18 @@ namespace EmployeeManagementSystem.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(EmployeeResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdateEmployee(int id, UpdateEmployeeDto dto)
         {
             if (dto.DepartmentId.HasValue && !await _service.DepartmentExistsAsync(dto.DepartmentId.Value))
             {
                 return BadRequest("Department not found");
+            }
+
+            if (await _service.EmailExistsAsync(dto.Email, id))
+            {
+                return Conflict("Email already exists");
             }
 
             var employee = await _service.UpdateAsync(id, dto);
