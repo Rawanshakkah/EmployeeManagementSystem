@@ -53,5 +53,27 @@ namespace EmployeeManagementSystem.Services
                 EmployeeCount = 0
             };
         }
+
+        public async Task<DepartmentResponseDto?> UpdateAsync(int id, CreateDepartmentDto dto)
+        {
+            var department = await _context.Departments.FindAsync(id);
+            if (department == null) return null;
+
+            department.Name = dto.Name;
+            await _context.SaveChangesAsync();
+
+            return await GetByIdAsync(id);
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var department = await _context.Departments.FindAsync(id);
+            if (department == null) return false;
+
+            _context.Departments.Remove(department);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
