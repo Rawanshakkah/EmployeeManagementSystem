@@ -1,6 +1,6 @@
 # Employee Management System
 
-A RESTful Web API for managing employees and departments, with JWT authentication and role-based authorization. **Status: in development.**
+A RESTful Web API for managing employees and departments, with JWT authentication and role-based authorization. 
 
 ## Tech Stack
 C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, SQL Server, LINQ, JWT, Swagger
