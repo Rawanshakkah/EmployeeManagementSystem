@@ -1,35 +1,38 @@
 # Employee Management System
 
-A RESTful Web API for managing employees and departments. **Status: in development.**
+A RESTful Web API for managing employees and departments, with JWT authentication and role-based authorization. **Status: in development.**
 
 ## Tech Stack
-C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, SQL Server, LINQ, Swagger
+C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, SQL Server, LINQ, JWT, Swagger
 
 ## Features
-- Employee CRUD (create, read, update, delete)
-- Departments (create, read) with a one-to-many relationship to employees
+- Employee and department CRUD with a one-to-many relationship
 - Search, filtering by department, sorting and pagination
-- DTOs and data validation
-- Service layer with dependency injection
+- Registration and login with hashed passwords and JWT
+- Roles: any signed-in user can read, only `Admin` can create, update or delete
+- Unique email and username constraints
+- DTOs, data validation and a service layer with dependency injection
 - Global exception handling middleware and logging
 
 ## Getting Started
 1. Clone the repository.
 2. Set `ConnectionStrings:DefaultConnection` in `appsettings.json` to your SQL Server.
-3. In Visual Studio's Package Manager Console, run `Update-Database`.
-4. Run the project and open `/swagger`.
+3. Add your JWT settings with User Secrets (the key must be at least 32 characters):
+   ```json
+   { "Jwt": { "Key": "your-own-secret-key", "Issuer": "EmployeeManagementSystem", "Audience": "EmployeeManagementSystem" } }
+   ```
+4. In the Package Manager Console, run `Update-Database`.
+5. Run in the Development environment and open `/swagger`.
+6. Register a user. To make it an admin: `UPDATE Users SET Role = 'Admin' WHERE Username = 'your-username';` then log in again.
 
 ## Endpoints
-| Method | Route | Description |
+| Method | Route | Access |
 |---|---|---|
-| GET | /api/Employees | List (Search, DepartmentId, SortBy, Descending, Page, PageSize) |
-| GET | /api/Employees/{id} | Get one employee |
-| POST | /api/Employees | Add an employee |
-| PUT | /api/Employees/{id} | Update an employee |
-| DELETE | /api/Employees/{id} | Delete an employee |
-| GET | /api/Departments | List departments |
-| GET | /api/Departments/{id} | Get one department |
-| POST | /api/Departments | Add a department |
+| POST | /api/Auth/register, /api/Auth/login | Public |
+| GET | /api/Employees, /api/Employees/{id} | Signed-in users |
+| POST, PUT, DELETE | /api/Employees | Admin |
+| GET | /api/Departments, /api/Departments/{id} | Signed-in users |
+| POST, PUT, DELETE | /api/Departments | Admin |
 
 ## Planned
-JWT authentication and authorization, unit and integration tests.
+Unit and integration tests, refresh tokens, deployment.

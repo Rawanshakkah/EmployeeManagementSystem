@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using EmployeeManagementSystem.DTOs;
 using EmployeeManagementSystem.Services;
 
@@ -6,6 +7,7 @@ namespace EmployeeManagementSystem.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]   // لازم تسجيل دخول
     public class EmployeesController : ControllerBase
     {
         private readonly IEmployeeService _service;
@@ -35,6 +37,7 @@ namespace EmployeeManagementSystem.Controllers
 
         // POST: api/Employees
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(EmployeeResponseDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -56,6 +59,7 @@ namespace EmployeeManagementSystem.Controllers
 
         // PUT: api/Employees/3
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(EmployeeResponseDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -78,6 +82,7 @@ namespace EmployeeManagementSystem.Controllers
 
         // DELETE: api/Employees/3
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteEmployee(int id)
